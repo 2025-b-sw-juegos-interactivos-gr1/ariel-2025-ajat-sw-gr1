@@ -14,7 +14,7 @@
 | Versión | Fecha      | Cambio                                                                                                                                                                                    |
 | ------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1.1     | 2026-01-26 | Versión base del GDD: pilares, MDA, loop, sistemas, narrativa, niveles, arquitectura conceptual y planificación inicial.                                                                  |
-| 1.2     | Por definir | Planeado: simplificar la estructura de zonas y eliminar puzzles secundarios; mejorar tabla de flags; agregar wireframes de UI y moodboard visual.                                        |
+| 1.2     | Por definir | Planeado: simplificar la estructura de zonas y eliminar puzzles secundarios; mejorar tabla de flags; agregar wireframes de UI, moodboard visual y guía de audio/SFX.                     |
 | 1.3     | Por definir | Planeado: ajustar la progresión narrativa para mayor claridad; detallar criterios de aceptación de user stories; agregar diagrama UML de clases y casos de uso.                          |
 
 ---
@@ -233,6 +233,7 @@ Pixel art 2D con paleta apagada y contrastes controlados para destacar interacti
 - Música ambiental suave
 - SFX de interacción (confirmación, eco, cambio)
 - El sonido funciona como validación de progreso
+- Entregables relacionados: moodboard visual (dirección de atmósfera) y guía de audio con lista de SFX y tono musical para coherencia de feedback.
 
 ### 9.4 UI/UX (Wireframes descritos)
 

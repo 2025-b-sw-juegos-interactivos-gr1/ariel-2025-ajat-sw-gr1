@@ -8,15 +8,20 @@ Ecos del Umbral es un RPG 2D top-down enfocado en exploración narrativa y cambi
 
 ## Estructura del Repositorio
 
-- **Examen/**: Proyecto Godot con scripts en C# y escenas.
-  - `examen-video-juegos/Examen_VideoJuegos.csproj` — Proyecto principal C#.
-  - `project.godot` — Configuración del motor Godot.
-  - `Assets/`, `Scenes/`, `Scripts/`, `System/`, `UI/` — Carpetas de recursos y lógica.
-- **Proyecto/**: Documentación y diseño.
-  - `Arquitectura/arquitectura.md` — Diseño conceptual y arquitectura de software.
-  - `GDD/Game_Design_Document.md` — Documento de diseño de juego.
-  - `Metodologia/Planificacion.md` — Metodología ágil y gestión.
-  - `UML/` — Diagramas de casos de uso, clases, arquitectura y FSM.
+### Proyecto (documentación y diseño)
+- `Proyecto/Arquitectura/arquitectura.md` — Diseño conceptual y arquitectura de software.
+- `Proyecto/GDD/Game_Design_Document.md` — Game Design Document.
+- `Proyecto/Metodologia/Planificacion.md` — Metodología ágil y gestión.
+- `Proyecto/Metodologia/roadmap.md` — Roadmap oficial de sprints.
+- `Proyecto/Metodologia/qa-testing.md` — Protocolo de QA y pruebas.
+- `Proyecto/Metodologia/moodboard.md` — Moodboard visual (referencias y notas de arte).
+- `Proyecto/Metodologia/audio-guide.md` — Guía de audio y SFX.
+- `Proyecto/UML/` — Diagramas de casos de uso, clases, conceptual y FSM (fuentes `.puml` y exports si aplica).
+
+### Examen (implementación Godot)
+- `Examen/examen-video-juegos/Examen_VideoJuegos.csproj` — Proyecto principal C#.
+- `Examen/examen-video-juegos/project.godot` — Configuración del motor Godot.
+- `Examen/examen-video-juegos/Assets/`, `Scenes/`, `Scripts/`, `System/`, `UI/` — Recursos y lógica.
 
 ## Tecnologías Utilizadas
 
@@ -25,12 +30,16 @@ Ecos del Umbral es un RPG 2D top-down enfocado en exploración narrativa y cambi
 - **PlantUML** (diagramas)
 - **Markdown** (documentación)
 
-## Documentos Clave
+## Documentos Clave (Proyecto)
 
-- [Arquitectura de Software](Proyecto/Arquitectura/arquitectura.md)
 - [Game Design Document (GDD)](Proyecto/GDD/Game_Design_Document.md)
+- [Arquitectura de Software](Proyecto/Arquitectura/arquitectura.md)
 - [Planificación y Metodología](Proyecto/Metodologia/Planificacion.md)
-- Diagramas UML:
+- [Roadmap de Sprints](Proyecto/Metodologia/roadmap.md)
+- [QA y Testing](Proyecto/Metodologia/qa-testing.md)
+- [Moodboard Visual](Proyecto/Metodologia/moodboard.md)
+- [Guía de Audio y SFX](Proyecto/Metodologia/audio-guide.md)
+- Diagramas UML (fuentes `.puml`):
   - [Casos de Uso](Proyecto/UML/Casos_de_uso.puml)
   - [Clases](Proyecto/UML/clases.puml)
   - [Diagrama Conceptual](Proyecto/UML/diagrama_conceptual.puml)

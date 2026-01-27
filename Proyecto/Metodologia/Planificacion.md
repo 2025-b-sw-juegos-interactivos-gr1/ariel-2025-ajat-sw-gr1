@@ -276,6 +276,9 @@
 
 # EP-05 — Arte, Audio y UI Mockups
 
+**Entregables clave:** moodboard visual final y guía de audio (lista de SFX y tono/música ambiental) para asegurar coherencia audiovisual.  
+**Enlaces asociados:** `Metodologia/moodboard.md` y `Metodologia/audio-guide.md`.
+
 ## US-05.1 — Definir dirección artística
 
 **Como** director de arte, **quiero** definir estilo visual y paleta, **para** mantener coherencia.
