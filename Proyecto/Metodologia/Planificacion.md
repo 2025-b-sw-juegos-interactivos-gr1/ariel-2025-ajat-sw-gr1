@@ -6,6 +6,20 @@
 **Herramienta sugerida:** GitHub Projects (tablero) + Issues  
 **Objetivo:** Evidenciar organización del trabajo mediante Épicas, User Stories, tareas e estimaciones.
 
+**Evidencias esperadas (por Issue o User Story)**
+
+- Descripción clara del objetivo y alcance.
+- Captura o enlace al entregable asociado (documento, diagrama, mockup).
+- Checklist de tareas marcadas y responsable asignado.
+- Nota de validación o comentario de revisión.
+
+**Definition of Done general**
+
+- Criterios de aceptación cumplidos y revisados.
+- Evidencia adjunta y accesible (GitHub Issue/PR/archivo en `docs`).
+- Sin pendientes críticos ni severidades altas abiertas.
+- Actualización del estado en el tablero (pasado a Review/Done con fecha).
+
 ---
 
 ## 1. Tablero (GitHub Projects) — Configuración sugerida
@@ -346,20 +360,12 @@
 
 ---
 
-## 5. Plan de Sprints sugerido (opcional, suma puntos)
+# EP-07 — Planificación de Sprints y QA (referencia única)
 
-### Sprint 1 (Diseño base)
+El roadmap oficial se mantiene en `Metodologia/roadmap.md` para evitar duplicación.  
+Las guías de QA, plantilla de bugs y criterios de validación están en `Metodologia/qa-testing.md`.  
 
-- EP-01 completo
-- EP-02 (MDA + core loop + tabla sistemas)
-
-### Sprint 2 (Narrativa + Niveles)
-
-- EP-03 completo
-- Inicio EP-05 (dirección artística)
-
-### Sprint 3 (Arquitectura + cierre)
-
-- EP-04 completo (UML + patrones + stack)
-- EP-05 (wireframes + audio)
-- EP-06 entrega final
+Para cada sprint:
+- Usar el tablero de GitHub Projects como fuente de verdad.
+- Vincular Issues/US con las entregas indicadas en el roadmap.
+- Registrar hallazgos y validaciones en la plantilla de QA.

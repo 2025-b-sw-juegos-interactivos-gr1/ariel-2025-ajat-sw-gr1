@@ -1,0 +1,71 @@
+@startuml
+title Ecos del Umbral — Máquina de Estados del Jugador (FSM)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam dpi 180
+skinparam linetype ortho
+skinparam ArrowColor #333333
+skinparam DefaultFontName Arial
+skinparam DefaultFontSize 12
+skinparam ArrowFontSize 11
+skinparam nodesep 180
+skinparam ranksep 140
+
+skinparam state {
+  BackgroundColor #F7F7F7
+  BorderColor #333333
+  FontColor #111111
+}
+
+left to right direction
+
+state "Exploración\n---\n• Movimiento habilitado\n• Detectar interactable cercano\n• Mostrar prompt (E) si aplica" as EXP
+state "Interacción\n---\n• Bloquear movimiento\n• Ejecutar interacción (NPC/Objeto)\n• Disparar evento/flags" as INT
+state "Diálogo\n---\n• Abrir UI diálogo\n• Avanzar diálogo / opción\n• Cerrar y actualizar flags" as DIA
+state "Transición\n---\n• Bloquear input total\n• Cargar zona\n• Aplicar cambios del mundo\n• Devolver control" as TRN
+
+DIA -[hidden]down-> EXP
+EXP -[hidden]right-> INT
+EXP -[hidden]down-> TRN
+
+[*] -down-> EXP
+
+' Flechas SIN texto directo (para que no se mezclen)
+EXP -right-> INT
+note on link
+E presionada
+[Interactable en rango]
+end note
+
+INT -up-> DIA
+note on link
+Tiene diálogo
+end note
+
+INT -left-> EXP
+note on link
+Evento termina
+(o sin diálogo)
+end note
+
+DIA -down-> EXP
+note on link
+Enter/Esc
+(Cierra diálogo)
+end note
+
+EXP -down-> TRN
+note on link
+Salida/Puerta
+[Condición cumplida]
+end note
+
+TRN -up-> EXP
+note on link
+Zona cargada
+Control devuelto
+end note
+
+@enduml

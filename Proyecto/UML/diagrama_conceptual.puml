@@ -1,0 +1,24 @@
+@startuml
+title Ecos del Umbral - Arquitectura Conceptual (Componentes)
+
+package "Gameplay" {
+  [Player] --> [Interactable]
+  [Interactable] <|-- [NPC]
+  [Interactable] <|-- [ObjectInteractable]
+  [Zone] o-- [Interactable]
+}
+
+package "Coordinación" {
+  [GameManager] --> [Zone]
+  [GameManager] --> [WorldEvent]
+  [GameManager] --> [SaveSystem]
+  [DialogueSystem] <-- [NPC]
+  [EventBus/Signals]
+}
+
+[Player] ..> [EventBus/Signals] : emite interacción
+[Interactable] ..> [EventBus/Signals] : emite flags/eventos
+[EventBus/Signals] ..> [GameManager] : notifica cambios
+[EventBus/Signals] ..> [DialogueSystem] : abrir/cerrar diálogo
+
+@enduml

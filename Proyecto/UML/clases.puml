@@ -1,0 +1,94 @@
+@startuml
+title Ecos del Umbral — Diagrama de Clases (Conceptual Pulido)
+
+skinparam classAttributeIconSize 0
+
+class Player {
+  +position: Vector2
+  +speed: float
+  +state: PlayerState
+  +facing: Direction
+  +move(input: Input)
+  +tryInteract()
+  +setState(newState: PlayerState)
+}
+
+class GameManager <<Singleton>> {
+  +currentZoneId: string
+  +flags: Map<string, bool>
+  +activeInteractableId: string
+  +getFlag(key): bool
+  +setFlag(key, value): void
+  +saveState(): void
+  +loadState(): void
+  +applyWorldChanges(): void
+}
+
+abstract class Interactable {
+  +id: string
+  +name: string
+  +isRepeatable: bool
+  +requiredFlags: List<string>
+  +setFlags: List<string>
+  +onInteract(p: Player): void
+}
+
+class ObjectInteractable extends Interactable {
+  +sfxId: string
+  +playSfx(): void
+  +showPrompt(): void
+}
+
+class NPC extends Interactable {
+  +npcId: string
+  +dialogueTreeId: string
+  +onInteract(p: Player): void
+}
+
+class DialogueSystem {
+  +isOpen: bool
+  +currentDialogueId: string
+  +open(dialogueId): void
+  +next(): void
+  +close(): void
+}
+
+class Zone {
+  +zoneId: string
+  +name: string
+  +interactables: List<Interactable>
+  +load(): void
+  +unload(): void
+}
+
+class WorldEvent {
+  +eventId: string
+  +triggerFlags: List<string>
+  +setFlags: List<string>
+  +apply(): void
+}
+
+enum PlayerState {
+  EXPLORATION
+  INTERACTION
+  DIALOGUE
+  TRANSITION
+}
+
+enum Direction {
+  UP
+  DOWN
+  LEFT
+  RIGHT
+}
+
+' Relaciones
+Player --> DialogueSystem : usa
+Player --> Interactable : interactúa con >
+Zone o-- Interactable : contiene
+GameManager --> Zone : controla/carga >
+GameManager --> WorldEvent : aplica >
+GameManager --> DialogueSystem : coordina >
+NPC --> DialogueSystem : abre diálogo
+
+@enduml

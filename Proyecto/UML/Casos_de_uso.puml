@@ -1,0 +1,52 @@
+@startuml
+title Ecos del Umbral — Diagrama de Casos de Uso (Limpio)
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Jugador" as J
+
+rectangle "Sistema del Juego" {
+
+  package "Exploración" {
+    usecase "Explorar zona" as UC_Explorar
+    usecase "Moverse" as UC_Mover
+    usecase "Detectar interactables" as UC_Detectar
+    usecase "Cambiar de zona" as UC_CambiarZona
+  }
+
+  package "Interacción y Narrativa" {
+    usecase "Interactuar (tecla E)" as UC_Interactuar
+    usecase "Leer diálogo" as UC_Dialogo
+    usecase "Activar recuerdo/evento" as UC_Evento
+    usecase "Observar cambio del entorno" as UC_Observar
+  }
+
+  package "Progreso" {
+    usecase "Actualizar estado del mundo (flags)" as UC_Flags
+    usecase "Guardar/Cargar progreso" as UC_SaveLoad
+  }
+}
+
+' asociaciones directas (limpias)
+J --> UC_Explorar
+J --> UC_Mover
+J --> UC_Interactuar
+J --> UC_Dialogo
+J --> UC_Observar
+J --> UC_CambiarZona
+J --> UC_SaveLoad
+
+' relaciones include/extend con moderación
+UC_Explorar .> UC_Mover : <<include>>
+UC_Explorar .> UC_Detectar : <<include>>
+
+UC_Interactuar .> UC_Evento : <<extend>>
+UC_Interactuar .> UC_Dialogo : <<extend>>
+
+UC_Evento .> UC_Flags : <<include>>
+UC_Flags .> UC_Observar : <<include>>
+
+UC_CambiarZona .> UC_Explorar : <<include>>
+
+@enduml
